@@ -1,16 +1,12 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        unordered_map<int,int>mpp;
-        int n=nums.size();
-        for(int i=0;i<n;i++){
-            mpp[nums[i]]++;
-        }
-        for(int i=0;i<n;i++){
-            if(mpp[nums[i]]==1){
-                return nums[i];
-            }
-        }
-        return -1;
+       int ans = 0;
+
+for (auto  num : nums) {
+    ans ^= num;
+}
+
+return ans; 
     }
 };
