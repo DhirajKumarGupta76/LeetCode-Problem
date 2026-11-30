@@ -1,21 +1,16 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        sort(nums.begin(),nums.end());
-       int low=0;
-       int high=nums.size()-1;
-       while(low<high){
-        int mid=low+(high-low)/2;
-        if(mid%2==1){
-            mid--;
+        unordered_map<int,int>mpp;
+        int n=nums.size();
+        for(int i=0;i<n;i++){
+            mpp[nums[i]]++;
         }
-        if(nums[mid]==nums[mid+1]){
-            low=mid+2;
+        for(int i=0;i<n;i++){
+            if(mpp[nums[i]]==1){
+                return nums[i];
+            }
         }
-        else{
-            high=mid;
-        }
-       } 
-       return nums[low];
+        return -1;
     }
 };
