@@ -1,24 +1,26 @@
 class Solution {
 public:
     int strStr(string haystack, string needle) {
-        int i=0;
-        int j=0;
-        int startindex=0;
-        while(i<haystack.size()){
-            if(haystack[i]==needle[j]){
-                i++;
-                j++;
-                if(j==needle.size()) return startindex;
-            }
-            else{
-                startindex++;
-                i = startindex;
-                j=0;
-                
-            }
-            
-        }
-        return -1;
 
+        int n = haystack.size();
+        int m = needle.size();
+
+        // Check every possible starting position
+        for (int i = 0; i <= n - m; i++) {
+
+            int j = 0;
+
+            // Compare characters of needle and haystack
+            while (j < m && haystack[i + j] == needle[j]) {
+                j++;
+            }
+
+            // If all characters matched
+            if (j == m) {
+                return i;
+            }
+        }
+
+        return -1;
     }
 };
